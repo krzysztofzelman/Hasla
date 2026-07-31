@@ -19,8 +19,20 @@
         Console.WriteLine("Czy hasło ma zawierać cyfry? (t/n):");
         string czyCyfry = Console.ReadLine() ?? "";
 
+        while (czyCyfry != "t" && czyCyfry != "n")
+            {
+            Console.WriteLine("❌ Wpisz 't' lub 'n':");
+            czyCyfry = Console.ReadLine() ?? "";
+            }
+
         Console.WriteLine("Czy hasło ma zawierać znaki specjalne? (t/n):");
         string czyZnakiSpecjalne = Console.ReadLine() ?? "";
+
+        while (czyZnakiSpecjalne != "t" && czyZnakiSpecjalne != "n")
+        {
+            Console.WriteLine("❌ Wpisz 't' lub 'n':");
+            czyZnakiSpecjalne = Console.ReadLine() ?? "";
+        }
 
         string pula = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
