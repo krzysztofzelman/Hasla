@@ -1,61 +1,63 @@
-﻿while (true)
+﻿using System.Security.Cryptography;
+
+while (true)
 {
-    Console.WriteLine("=== GENERATOR HASEŁ ===");
-    Console.WriteLine("1 - Generuj hasło");
-    Console.WriteLine("2 - Wyjscie");
-    string wybor = Console.ReadLine() ?? "";
+    Console.WriteLine("=== PASSWORD GENERATOR ===");
+    Console.WriteLine("1 - Generate password");
+    Console.WriteLine("2 - Exit");
+    string choice = Console.ReadLine() ?? "";
 
-    if (wybor == "1")
+    if (choice == "1")
     {
-        // --- pytanie o długość hasła ---
-        Console.WriteLine("Podaj długość hasła (8-32):");
-        string dlugoscTekst = Console.ReadLine() ?? "";
-        int dlugosc;
-        while (!int.TryParse(dlugoscTekst, out dlugosc) || dlugosc < 8 || dlugosc > 32)
+        // --- ask for password length ---
+        Console.WriteLine("Enter password length (8-32):");
+        string lengthText = Console.ReadLine() ?? "";
+        int length;
+        while (!int.TryParse(lengthText, out length) || length < 8 || length > 32)
         {
-            Console.WriteLine("❌ Niepoprawna długość! Podaj liczbę od 8 do 32:");
-            dlugoscTekst = Console.ReadLine() ?? "";
+            Console.WriteLine("Invalid length! Enter a number from 8 to 32:");
+            lengthText = Console.ReadLine() ?? "";
         }
-        Console.WriteLine("Czy hasło ma zawierać cyfry? (t/n):");
-        string czyCyfry = Console.ReadLine() ?? "";
+        Console.WriteLine("Include digits? (y/n):");
+        string includeDigits = Console.ReadLine() ?? "";
 
-        while (czyCyfry != "t" && czyCyfry != "n")
-            {
-            Console.WriteLine("❌ Wpisz 't' lub 'n':");
-            czyCyfry = Console.ReadLine() ?? "";
-            }
-
-        Console.WriteLine("Czy hasło ma zawierać znaki specjalne? (t/n):");
-        string czyZnakiSpecjalne = Console.ReadLine() ?? "";
-
-        while (czyZnakiSpecjalne != "t" && czyZnakiSpecjalne != "n")
+        while (includeDigits != "y" && includeDigits != "n")
         {
-            Console.WriteLine("❌ Wpisz 't' lub 'n':");
-            czyZnakiSpecjalne = Console.ReadLine() ?? "";
+            Console.WriteLine("Type 'y' or 'n':");
+            includeDigits = Console.ReadLine() ?? "";
         }
 
-        string pula = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        Console.WriteLine("Include special characters? (y/n):");
+        string includeSpecial = Console.ReadLine() ?? "";
 
-        if (czyCyfry == "t")
-            pula += "0123456789";
-        if (czyZnakiSpecjalne == "t")
-            pula += "!@#$%^&*()-_=+[]{}|;:,.<>?";
-        Random rng = new Random();
-        string haslo = "";
-        for (int i = 0; i < dlugosc; i++)
+        while (includeSpecial != "y" && includeSpecial != "n")
         {
-            int losowyIndeks = rng.Next(pula.Length);
-            haslo += pula[losowyIndeks];
+            Console.WriteLine("Type 'y' or 'n':");
+            includeSpecial = Console.ReadLine() ?? "";
         }
-        Console.WriteLine($"🔑 Wygenerowane hasło: {haslo}");
+
+        string charPool = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+        if (includeDigits == "y")
+            charPool += "0123456789";
+        if (includeSpecial == "y")
+            charPool += "!@#$%^&*()-_=+[]{}|;:,.<>?";
+       
+        string password = "";
+        for (int i = 0; i < length; i++)
+        {
+            int randomIndex = RandomNumberGenerator.GetInt32(charPool.Length);
+            password += charPool[randomIndex];
+        }
+        Console.WriteLine($"Generated password: {password}");
 
 
     }
-    else if (wybor == "2")
+    else if (choice == "2")
         break;
     else
     {
-        Console.WriteLine("❌ Nie ma takiej opcji!");
+        Console.WriteLine("No such option!");
         continue;
     }
    
