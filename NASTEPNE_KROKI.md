@@ -9,7 +9,7 @@
 
 ## Poprawki do zrobienia (w tej kolejności)
 
-### 1. Bezpieczny losowy generator — `RandomNumberGenerator`
+### 1. ✅ ZROBIONE 2026-11-14 — bezpieczny losowy generator `RandomNumberGenerator`
 
 - **Problem:** `Random rng = new Random()` jest przewidywalne (seed oparty na czasie) — teoretycznie ktoś mógłby odtworzyć wygenerowane hasło. Do haseł używa się kryptograficznie bezpiecznego `RandomNumberGenerator` z `System.Security.Cryptography`.
 - **Co zmienić (3 miejsca):**
@@ -17,7 +17,7 @@
   2. Usunąć linię: `Random rng = new Random();`
   3. Zamienić `rng.Next(pula.Length)` na `RandomNumberGenerator.GetInt32(pula.Length)`
 - **Nowy koncept do nauki:** metoda statyczna — wołana na nazwie klasy (jak narzędzie z półki), bez tworzenia obiektu (`new`)
-- **Uwaga:** odłożone na później — koncept metody statycznej okazał się za trudny na tę sesję
+- **Zrobione 2026-11-14** (commit `a97bea3`): `using System.Security.Cryptography;` na górze, linia `Random random = new Random();` usunięta, `random.Next(pula.Length)` → `RandomNumberGenerator.GetInt32(charPool.Length)`; build zielony (`NU1903` ignorować)
 
 ### 2. Gwarancja cyfr i znaków specjalnych w haśle
 
